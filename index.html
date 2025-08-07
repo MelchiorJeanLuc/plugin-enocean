@@ -4,7 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculateur de Résistance</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #444;
+    margin-bottom: 1rem;
+}
+
+.calculator {
+    background-color: #fff;
+    padding: 2em;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 500px;
+}
+
+.band-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5em;
+    margin-bottom: 1.5em;
+}
+
+.selector {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 0.5em;
+    font-weight: bold;
+    color: #555;
+}
+
+select {
+    padding: 0.8em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button {
+    width: 100%;
+    padding: 1em;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#result {
+    margin-top: 1.5em;
+    padding: 1em;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#resistanceValue {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #0056b3;
+}
+    </style>
 </head>
 <body>
     <h1>Calculateur de valeur de résistance</h1>
@@ -33,6 +116,67 @@
             <p id="resistanceValue"></p>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const colors = {
+        digit: {
+            'Noir': 0, 'Marron': 1, 'Rouge': 2, 'Orange': 3, 'Jaune': 4,
+            'Vert': 5, 'Bleu': 6, 'Violet': 7, 'Gris': 8, 'Blanc': 9
+        },
+        multiplier: {
+            'Noir': 1, 'Marron': 10, 'Rouge': 100, 'Orange': 1000, 'Jaune': 10000,
+            'Vert': 100000, 'Bleu': 1000000, 'Violet': 10000000, 'Gris': 100000000,
+            'Blanc': 1000000000, 'Or': 0.1, 'Argent': 0.01
+        },
+        tolerance: {
+            'Marron': '± 1%', 'Rouge': '± 2%', 'Vert': '± 0.5%', 'Bleu': '± 0.25%',
+            'Violet': '± 0.1%', 'Gris': '± 0.05%', 'Or': '± 5%', 'Argent': '± 10%'
+        }
+    };
+
+    const band1 = document.getElementById('band1');
+    const band2 = document.getElementById('band2');
+    const band3 = document.getElementById('band3');
+    const band4 = document.getElementById('band4');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resistanceValue = document.getElementById('resistanceValue');
+
+    function populateSelect(select, options) {
+        for (const color in options) {
+            const option = document.createElement('option');
+            option.value = color;
+            option.textContent = color;
+            select.appendChild(option);
+        }
+    }
+
+    populateSelect(band1, colors.digit);
+    populateSelect(band2, colors.digit);
+    populateSelect(band3, colors.multiplier);
+    populateSelect(band4, colors.tolerance);
+
+    calculateBtn.addEventListener('click', () => {
+        const b1Value = colors.digit[band1.value];
+        const b2Value = colors.digit[band2.value];
+        const multiplier = colors.multiplier[band3.value];
+        const tolerance = colors.tolerance[band4.value];
+
+        const resistance = (b1Value * 10 + b2Value) * multiplier;
+
+        let displayValue;
+        if (resistance >= 1000000000) {
+            displayValue = (resistance / 1000000000) + ' GΩ';
+        } else if (resistance >= 1000000) {
+            displayValue = (resistance / 1000000) + ' MΩ';
+        } else if (resistance >= 1000) {
+            displayValue = (resistance / 1000) + ' kΩ';
+        } else {
+            displayValue = resistance + ' Ω';
+        }
+
+        resistanceValue.textContent = `${displayValue}, Tolérance ${tolerance}`;
+    });
+});
+    </script>
 </body>
 </html>

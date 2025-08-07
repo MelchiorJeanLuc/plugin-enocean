@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Résistance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Calculateur de valeur de résistance</h1>
+    <div class="calculator">
+        <div class="band-selectors">
+            <div class="selector">
+                <label for="band1">1ère Bande (Chiffre 1)</label>
+                <select id="band1"></select>
+            </div>
+            <div class="selector">
+                <label for="band2">2ème Bande (Chiffre 2)</label>
+                <select id="band2"></select>
+            </div>
+            <div class="selector">
+                <label for="band3">3ème Bande (Multiplicateur)</label>
+                <select id="band3"></select>
+            </div>
+            <div class="selector">
+                <label for="band4">4ème Bande (Tolérance)</label>
+                <select id="band4"></select>
+            </div>
+        </div>
+        <button id="calculateBtn">Calculer</button>
+        <div id="result">
+            <p>La valeur de la résistance est :</p>
+            <p id="resistanceValue"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
